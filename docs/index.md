@@ -710,6 +710,8 @@ The following implementations of the RSS GroupChat Extension are available:
 1. [RSS GroupChat Server](https://github.com/voitto/rss-groupchat-server) - Example server implementation
 2. [RSS GroupChat Client](https://github.com/voitto/rss-groupchat-client) - Example client implementation
 3. [Social Web](https://socialweb.cloud/) - Production implementation in a feed reader with group chat support 
+4. [RSS Reply](https://github.com/voitto/rss-reply) - WordPress server implementation
+5. [PressForward](https://github.com/voitto/pressforward) - WordPress client implementation
 
 
 
