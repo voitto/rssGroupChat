@@ -86,7 +86,7 @@ The `<groupchat:group>` element must be a child of the `<item>` element in an RS
   <pubDate>Mon, 10 Mar 2025 15:30:00 GMT</pubDate>
   <link>https://example.com/messages/12345</link>
   <guid>https://example.com/messages/12345</guid>
-  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="Social Web Chat Group" />
+  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="SocialWeb Chat Group" />
 </item>
 ```
 
@@ -110,7 +110,7 @@ An item whose message carries an image, video, or document (e.g. a PDF) includes
   <pubDate>Mon, 10 Mar 2025 15:30:00 GMT</pubDate>
   <guid isPermaLink="false">15</guid>
   <author>user2@example.com</author>
-  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="Social Web Chat Group" />
+  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="SocialWeb Chat Group" />
 </item>
 ```
 
@@ -131,7 +131,7 @@ Since 1.5. RSS's `<enclosure>` carries `url`, `type`, and `length` — but no fi
   <pubDate>Mon, 10 Mar 2025 15:30:00 GMT</pubDate>
   <guid isPermaLink="false">16</guid>
   <author>user2@example.com</author>
-  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="Social Web Chat Group" />
+  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="SocialWeb Chat Group" />
 </item>
 ```
 
@@ -162,7 +162,7 @@ The element is an optional child of `<item>`, appearing alongside the item's `<g
   <description>This is the content of the message in the group chat.</description>
   <pubDate>Mon, 10 Mar 2025 15:30:00 GMT</pubDate>
   <guid>https://example.com/messages/12345</guid>
-  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="Social Web Chat Group" />
+  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="SocialWeb Chat Group" />
   <groupchat:icon emoji="🎉" />
 </item>
 ```
@@ -207,7 +207,7 @@ A feed that carries group conversations SHOULD also carry, at the **channel** le
 
 ```xml
 <channel>
-  <title>Social Web messages — Erik</title>
+  <title>SocialWeb messages — Erik</title>
   <cloud domain="example.com" port="443" path="/rsscloud/pleaseNotify" registerProcedure="" protocol="http-post" />
   <groupchat:roster id="group123" title="Brian &amp; Evan">
     <groupchat:member id="1" name="Brian" avatar="https://example.com/api/media/660f6467-b68b-475a-81f8-29116da0dbcb?exp=1789200000&amp;sig=r8Xk...OU" />
@@ -242,7 +242,7 @@ An optional child of `<item>`: the host's stable identifier for the message's au
   <pubDate>Mon, 10 Mar 2025 15:30:00 GMT</pubDate>
   <guid isPermaLink="false">36</guid>
   <author>Evan Kendig</author>
-  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="Social Web Chat Group" />
+  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="SocialWeb Chat Group" />
   <groupchat:isItemOwner>false</groupchat:isItemOwner>
   <groupchat:authorId>12</groupchat:authorId>
 </item>
@@ -270,7 +270,7 @@ A message may carry emoji reactions — the small "tapback" acknowledgements cha
   <pubDate>Mon, 10 Mar 2025 15:30:00 GMT</pubDate>
   <guid isPermaLink="false">36</guid>
   <author>Evan Kendig</author>
-  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="Social Web Chat Group" />
+  <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="SocialWeb Chat Group" />
   <groupchat:isItemOwner>false</groupchat:isItemOwner>
   <groupchat:authorId>12</groupchat:authorId>
   <groupchat:reaction emoji="👍" authorId="1" author="Brian" self="true" />
@@ -299,9 +299,9 @@ Carried by implementations since 1.0 and documented here for completeness: an op
 
 ### Implementation notes
 
-- **Parse by local name.** The reference implementation (Social Web v3) matches extension elements by their local name (`roster`, `member`, `authorId`, `icon`, ...) rather than by resolved namespace URI, and emits the namespace declaration `xmlns:groupchat="https://socialweb.cloud/rss/groupchat"`. Interoperating parsers SHOULD match local names so feeds using either namespace URI string parse identically.
-- **`<groupchat:group>` forms.** The attribute form shown in this document (`<groupchat:group id=".." url=".." title=".." />`) and a child-element form (`<groupchat:group><id>..</id><title>..</title></groupchat:group>`, emitted by Social Web v3) both exist in the wild. Parsers SHOULD accept both.
-- **Encrypted transport elements.** Social Web v3 additionally carries `<groupchat:mls>` (opaque end-to-end-encrypted payloads with `id`/`epoch`/`contentType`/`ciphertext` children), `<groupchat:connect>` (a pending join link), and `<groupchat:deleted>` (a group-deletion tombstone item). These are implementation-defined in 1.3 and may be standardized in a future revision; readers that do not implement them ignore them safely.
+- **Parse by local name.** The reference implementation (SocialWeb v3) matches extension elements by their local name (`roster`, `member`, `authorId`, `icon`, ...) rather than by resolved namespace URI, and emits the namespace declaration `xmlns:groupchat="https://socialweb.cloud/rss/groupchat"`. Interoperating parsers SHOULD match local names so feeds using either namespace URI string parse identically.
+- **`<groupchat:group>` forms.** The attribute form shown in this document (`<groupchat:group id=".." url=".." title=".." />`) and a child-element form (`<groupchat:group><id>..</id><title>..</title></groupchat:group>`, emitted by SocialWeb v3) both exist in the wild. Parsers SHOULD accept both.
+- **Encrypted transport elements.** SocialWeb v3 additionally carries `<groupchat:mls>` (opaque end-to-end-encrypted payloads with `id`/`epoch`/`contentType`/`ciphertext` children), `<groupchat:connect>` (a pending join link), and `<groupchat:deleted>` (a group-deletion tombstone item). These are implementation-defined in 1.3 and may be standardized in a future revision; readers that do not implement them ignore them safely.
 
 ## Integration with MetaWebLog API
 
@@ -621,7 +621,7 @@ Below is a complete example of an RSS feed implementing the GroupChat Extension:
     <pubDate>Mon, 10 Mar 2025 16:00:00 GMT</pubDate>
     <lastBuildDate>Mon, 10 Mar 2025 16:00:00 GMT</lastBuildDate>
     <cloud domain="rpc.example.com" port="80" path="/RPC2" registerProcedure="pleaseNotify" protocol="xml-rpc" />
-    <groupchat:roster id="group123" title="Social Web Chat Group">
+    <groupchat:roster id="group123" title="SocialWeb Chat Group">
       <groupchat:member id="1" name="User One" avatar="https://example.com/api/media/660f6467-b68b-475a-81f8-29116da0dbcb?exp=1789200000&amp;sig=r8Xk...OU" />
       <groupchat:member id="2" name="User Two" self="true" />
     </groupchat:roster>
@@ -633,7 +633,7 @@ Below is a complete example of an RSS feed implementing the GroupChat Extension:
       <link>https://example.com/messages/12344</link>
       <guid>https://example.com/messages/12344</guid>
       <author>user1@example.com</author>
-      <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="Social Web Chat Group" />
+      <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="SocialWeb Chat Group" />
       <groupchat:icon emoji="🎉" />
       <groupchat:isItemOwner>false</groupchat:isItemOwner>
       <groupchat:authorId>1</groupchat:authorId>
@@ -646,7 +646,7 @@ Below is a complete example of an RSS feed implementing the GroupChat Extension:
       <link>https://example.com/messages/12345</link>
       <guid>https://example.com/messages/12345</guid>
       <author>user2@example.com</author>
-      <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="Social Web Chat Group" />
+      <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="SocialWeb Chat Group" />
       <groupchat:icon emoji="🎉" />
       <groupchat:isItemOwner>true</groupchat:isItemOwner>
       <groupchat:authorId>2</groupchat:authorId>
@@ -662,7 +662,7 @@ Below is a complete example of an RSS feed implementing the GroupChat Extension:
       <link>https://example.com/messages/12346</link>
       <guid isPermaLink="false">12346</guid>
       <author>user2@example.com</author>
-      <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="Social Web Chat Group" />
+      <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="SocialWeb Chat Group" />
       <groupchat:icon emoji="🎉" />
     </item>
     
@@ -675,7 +675,7 @@ Below is a complete example of an RSS feed implementing the GroupChat Extension:
       <link>https://example.com/messages/12347</link>
       <guid isPermaLink="false">12347</guid>
       <author>user1@example.com</author>
-      <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="Social Web Chat Group" />
+      <groupchat:group id="group123" url="https://example.com/feed?key=userkey" title="SocialWeb Chat Group" />
       <groupchat:icon emoji="🎉" />
       <groupchat:isItemOwner>false</groupchat:isItemOwner>
       <groupchat:authorId>1</groupchat:authorId>
@@ -709,7 +709,7 @@ The following implementations of the RSS GroupChat Extension are available:
 
 1. [RSS GroupChat Server](https://github.com/voitto/rss-groupchat-server) - Example server implementation
 2. [RSS GroupChat Client](https://github.com/voitto/rss-groupchat-client) - Example client implementation
-3. [Social Web](https://socialweb.cloud/) - Production implementation in a feed reader with group chat support 
+3. [SocialWeb](https://socialweb.cloud/) - Production implementation in a feed reader with group chat support 
 4. [RSS Reply](https://github.com/voitto/rss-reply) - WordPress server implementation
 5. [PressForward](https://github.com/voitto/pressforward) - WordPress client implementation
 
